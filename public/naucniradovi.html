@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obrazovni materijal - IoT Platforma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #667eea;
+        }
+
+        .nav-user {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+
+        .research-content {
+            line-height: 1.6;
+        }
+
+        .research-content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        .research-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .research-content li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .research-content li::before {
+            content: "📚";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .research-content a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease, background-color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .research-content a:hover {
+            color: #4c51bf;
+            background-color: rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .mentor-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: none;
+        }
+
+        .mentor-section h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .mentor-tools {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mentor-tool {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .mentor-tool h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .mentor-tool p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .mentor-tool a {
+            color: #c3dafe;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .mentor-tool a:hover {
+            color: white;
+        }
+
+        .info {
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">IoT Platforma</a>
+            <ul class="nav-menu">
+                <li><a href="/prijava-projekta.html">Prijava projekta</a></li>
+                <li><a href="/gallery">Galerija</a></li>
+                <li id="deadlines-link"><a href="/deadlines">Rokovi</a></li>
+                <li><a href="#" class="active">Obrazovni materijal</a></li>
+            </ul>
+            <div class="nav-user">
+                Dobrodošli, korisniče!
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Obrazovni materijal</h1>
+            <p>Istraživanja i publikacije u oblasti IoT tehnologija</p>
+        </header>
+
+        <main>
+            <section>
+                <div class="info">
+                    📖 Ovde možete pronaći korisne materijale za učenje i razvoj IoT projekata
+                </div>
+                <h2>Obrazovni materijali</h2>
+                <div class="research-content">
+                    <p>Učite i razvijajte svoje IoT veštine kroz naše pažljivo odabrane resurse</p>
+
+                    <h3>Dodatni resursi za IoT</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Internet_of_things" target="_blank">Uvod u IoT - Osnovni koncepti i primena</a></li>
+                        <li><a href="https://www.arduino.cc/" target="_blank">Rad sa Arduino uređajima - Praktični vodiči</a></li>
+                        <li><a href="https://www.raspberrypi.com/" target="_blank">Programiranje sa Raspberry Pi - Napredni projekti</a></li>
+                        <li><a href="https://makeradvisor.com/esp32-vs-esp8266/" target="_blank">Kreiranje mrežnih aplikacija - ESP32 vs ESP8266</a></li>
+                    </ul>
+
+                    <h3>Preporučena literatura</h3>
+                    <ul>
+                        <li><a href="#" target="_blank">IoT Fundamentals: Connecting Things to the Network</a></li>
+                        <li><a href="#" target="_blank">Building IoT Projects with ESP8266</a></li>
+                        <li><a href="#" target="_blank">Raspberry Pi IoT Projects</a></li>
+                        <li><a href="#" target="_blank">Industrial IoT: Architecture and Implementation</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Mentor sekcija - vidljiva samo mentorima -->
+            <section class="mentor-section" id="mentorSection">
+                <h2>Mentor resursi</h2>
+                <div class="mentor-tools">
+                    <div class="mentor-tool">
+                        <h4>📊 Upravljanje projektima</h4>
+                        <p>Pratite napredak studenata i ocene njihove projekte</p>
+                        <a href="/admin/projects">Pregled projekata</a>
+                    </div>
+                    <div class="mentor-tool">
+                        <h4>📅 Upravljanje rokovima</h4>
+                        <p>Postavite i modifikujte rokove za prijave projekata</p>
+                        <a href="/deadlines">Upravlja rokovima</a>
+                    </div>
+                    <div class="mentor-tool">
+                        <h4>📚 Dodaj materijale</h4>
+                        <p>Dodajte nove obrazovne materijale za studente</p>
+                        <a href="/admin/materials">Upravljaj materijalima</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Funkcija za dobijanje trenutnog korisnika
+        function getCurrentUser() {
+            const userData = localStorage.getItem('user');
+            if (!userData) {
+                return null;
+            }
+            try {
+                return JSON.parse(userData);
+            } catch (error) {
+                console.error('Greška pri parsiranju user podataka:', error);
+                return null;
+            }
+        }
+
+        // Inicijalizacija stranice
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Stranica za obrazovne materijale je učitana');
+            
+            const user = getCurrentUser();
+            const mentorSection = document.getElementById('mentorSection');
+            const deadlinesLink = document.getElementById('deadlines-link');
+            
+            if (user) {
+                // Ažuriraj pozdrav
+                document.querySelector('.nav-user').textContent = `Dobrodošli, ${user.name}!`;
+                
+                // Prikaži mentor sekciju ako je korisnik mentor
+                if (user.role === 'mentor') {
+                    mentorSection.style.display = 'block';
+                    deadlinesLink.style.display = 'block';
+                } else {
+                    mentorSection.style.display = 'none';
+                    deadlinesLink.style.display = 'none';
+                }
+            } else {
+                // Korisnik nije ulogovan
+                document.querySelector('.nav-user').textContent = 'Dobrodošli, korisniče!';
+                mentorSection.style.display = 'none';
+                deadlinesLink.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
